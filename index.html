@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Essenza · Cafeteria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#1F3D2B; --gold:#C9A961; --ivory:#F6F1E4; --coffee:#3B2418;
+  --bg:var(--ivory); --text:var(--coffee); --muted:#6b5546;
+  --band:var(--forest); --on-band:var(--ivory); --accent:#8a6d2b; --line:#d9cfb6; --card:#fbf8ef;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#15281d;--text:var(--ivory);--muted:#c9bfa8;--band:#0f1f16;--accent:var(--gold);--line:#2e4a39;--card:#1b3325}
+}
+:root[data-theme="dark"]{--bg:#15281d;--text:var(--ivory);--muted:#c9bfa8;--band:#0f1f16;--accent:var(--gold);--line:#2e4a39;--card:#1b3325}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:1.0625rem;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0;gap:1rem;flex-wrap:wrap}
+nav .logo{font-family:var(--serif);font-size:1.5rem;font-weight:600;text-decoration:none;letter-spacing:.02em}
+nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:500}
+nav ul a:hover{color:var(--accent)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:3rem;padding:3rem 0 5rem}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(4rem,12vw,8.5rem);line-height:.95;margin:0 0 1.5rem;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+.hero h1 i{color:var(--accent)}
+.hero p{max-width:34ch;font-size:1.2rem;color:var(--muted);margin:0 0 2rem}
+.btn{display:inline-block;background:var(--forest);color:var(--ivory);padding:.9rem 1.8rem;border-radius:999px;text-decoration:none;font-weight:600;border:2px solid var(--gold)}
+.btn:hover{background:var(--coffee)}
+.cupbtn{display:block;width:min(100%,340px);margin:0 auto;padding:0;border:0;background:none;cursor:pointer;color:inherit}
+.cupbtn svg{display:block;width:100%;height:auto;overflow:visible}
+.halo{fill:var(--gold);opacity:.13}
+.cupg,.lid,.ring{transform-box:fill-box}
+.cupg{transform-origin:50% 100%}
+.ring{transform-origin:50% 50%;opacity:0;fill:none;stroke:#e7cf98;stroke-width:1.2}
+.dr{opacity:0;fill:#5a3822}
+.stream{fill:none;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:-100}
+.stream.a{stroke:#5a3822;stroke-width:9}
+.stream.b{stroke:#b98a5a;stroke-width:2.2}
+.steam{opacity:.55;filter:blur(1.4px)}
+.steam path{fill:none;stroke:var(--muted);stroke-width:4;stroke-linecap:round}
+.wm{font-family:var(--serif);font-weight:600;font-size:31px;fill:#F6F1E4;letter-spacing:.5px}
+.tg{font-family:var(--serif);font-style:italic;font-size:12px;fill:#C9A961}
+.play .stream{animation:pour 7s both}
+.play .surf{animation:surf 7s cubic-bezier(.3,.6,.4,1) both}
+.play .ring{animation:ring .9s calc(.5s + var(--d,0s)) 4 ease-out both}
+.play .dr{animation:dropl .7s calc(.6s + var(--d,0s)) 5 ease-out both}
+.play .lid{animation:drop 7s both}
+.play .cupg{animation:squash 7s both}
+.play .steam{animation:steam 7s both}
+.play .steam path{animation:wisp 3.6s 7s ease-in-out infinite}
+@keyframes pour{0%,5%{stroke-dashoffset:100}11%,63%{stroke-dashoffset:0}71%,100%{stroke-dashoffset:-100}}
+@keyframes surf{0%,6%{transform:translateY(24px)}64%,100%{transform:translateY(0)}}
+@keyframes ring{0%{transform:scale(.3);opacity:0}15%{opacity:.9}100%{transform:scale(7,6.5);opacity:0}}
+@keyframes dropl{0%{transform:translate(0,0);opacity:0}12%{opacity:1}50%{transform:translate(var(--dx,0px),-20px)}100%{transform:translate(var(--dx,0px),2px);opacity:0}}
+@keyframes drop{0%,73%{transform:translateY(-190px);opacity:0}75%{transform:translateY(-190px);opacity:1;animation-timing-function:cubic-bezier(.55,0,.9,.55)}87%{transform:translateY(0)}90%{transform:translateY(-9px);animation-timing-function:ease-in}93%,100%{transform:translateY(0);opacity:1}}
+@keyframes squash{0%,86.5%{transform:scale(1)}88.5%{transform:scale(1.025,.97)}92%{transform:scale(.992,1.01)}96%,100%{transform:scale(1)}}
+@keyframes steam{0%,93%{opacity:0}100%{opacity:.55}}
+@keyframes wisp{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* bands */
+.band{background:var(--band);color:var(--on-band)}
+.band .muted{color:#d8d0bb}
+section{padding:5rem 0}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:0 0 1rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.about p{margin:0 0 1rem;max-width:56ch}
+.facts{display:grid;gap:1.2rem}
+.facts div{border-left:3px solid var(--gold);padding-left:1.1rem}
+.facts b{font-family:var(--serif);font-size:1.3rem;font-weight:600;display:block}
+
+/* menu */
+.tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.5rem 0 2rem}
+.tabs button{font:inherit;font-weight:600;padding:.6rem 1.3rem;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--forest);color:var(--ivory);border-color:var(--gold)}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem}
+.item{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.item h3{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin:0}
+.item .price{font-weight:600;color:var(--accent)}
+.item p{grid-column:1/-1;margin:0;color:var(--muted);font-size:.98rem}
+[hidden]{display:none!important}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid rgba(246,241,228,.2)}
+.hours li:last-child{border:0}
+.gold{color:var(--gold)}
+footer{padding:2rem 0 2.5rem;text-align:center;color:var(--muted);font-size:.95rem}
+footer .logo{font-family:var(--serif);font-size:1.4rem;color:var(--text)}
+
+@media (max-width:760px){
+  .hero,.about,.visit,.items{grid-template-columns:1fr}
+  .hero{padding-top:1rem;gap:2rem}.cupbtn{order:-1;width:min(72%,280px)}
+  section{padding:3.5rem 0}
+}
+@media (prefers-reduced-motion:reduce){.play *{animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Principal">
+    <a class="logo" href="#topo">Essenza</a>
+    <ul>
+      <li><a href="#historia">Nossa história</a></li>
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#visite">Visite-nos</a></li>
+    </ul>
+  </nav>
+  <header class="hero" id="topo">
+    <div>
+      <h1>Essenza<br><i>em cada gole.</i></h1>
+      <p>Cafés de origem selecionada, torra artesanal e uma mesa de madeira esperando por você.</p>
+      <a class="btn" href="#cardapio">Ver cardápio</a>
+    </div>
+    <button class="cupbtn play" type="button" aria-label="Servir o café de novo">
+      <svg viewBox="0 -30 320 470" aria-hidden="true">
+        <defs>
+          <linearGradient id="paper" x1="0" x2="1"><stop offset="0" stop-color="#c8bb99"/><stop offset=".26" stop-color="#f6efdd"/><stop offset=".4" stop-color="#fffbf0"/><stop offset=".72" stop-color="#e9dfc6"/><stop offset="1" stop-color="#b9ab87"/></linearGradient>
+          <linearGradient id="slv" x1="0" x2="1"><stop offset="0" stop-color="#10241a"/><stop offset=".28" stop-color="#32604a"/><stop offset=".55" stop-color="#1F3D2B"/><stop offset="1" stop-color="#0e2016"/></linearGradient>
+          <linearGradient id="lidg" x1="0" x2="1"><stop offset="0" stop-color="#2a1910"/><stop offset=".3" stop-color="#6b4630"/><stop offset=".6" stop-color="#3B2418"/><stop offset="1" stop-color="#21130b"/></linearGradient>
+          <linearGradient id="gld" x1="0" x2="1"><stop offset="0" stop-color="#9c7e34"/><stop offset=".35" stop-color="#f1e1b0"/><stop offset=".7" stop-color="#C9A961"/><stop offset="1" stop-color="#8a6d2b"/></linearGradient>
+          <radialGradient id="crema" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#c79d6b"/><stop offset=".6" stop-color="#8a5a36"/><stop offset="1" stop-color="#4b2e1c"/></radialGradient>
+          <clipPath id="mouth"><ellipse cx="160" cy="172" rx="69" ry="7.4"/></clipPath>
+          <filter id="bl"><feGaussianBlur stdDeviation="3"/></filter>
+          <path id="p1" d="M112 284 Q160 294 208 284"/>
+          <path id="p2" d="M128 312 Q160 320 192 312"/>
+        </defs>
+        <circle class="halo" cx="160" cy="255" r="150"/>
+        <ellipse cx="160" cy="400" rx="78" ry="8" fill="#000" opacity=".3" filter="url(#bl)"/>
+        <rect x="156" y="-30" width="8" height="38" fill="url(#gld)"/>
+        <rect x="108" y="6" width="104" height="26" rx="10" fill="url(#gld)"/>
+        <path d="M134 32H186L178 46H142Z" fill="url(#gld)"/>
+        <g class="cupg">
+          <path d="M85 172L109 386Q160 400 211 386L235 172A75 10 0 0 1 85 172Z" fill="url(#paper)" stroke="#3B2418" stroke-opacity=".35" stroke-width="1.5" stroke-linejoin="round"/>
+          <ellipse cx="160" cy="172" rx="75" ry="10" fill="url(#paper)" stroke="#3B2418" stroke-opacity=".35" stroke-width="1.5"/>
+          <ellipse cx="160" cy="172" rx="69" ry="7.4" fill="#1a0f09"/>
+          <g clip-path="url(#mouth)">
+            <ellipse class="surf" cx="160" cy="172" rx="69" ry="7.4" fill="url(#crema)"/>
+            <ellipse class="ring" cx="160" cy="173" rx="6" ry="1.2" style="--d:0s"/>
+            <ellipse class="ring" cx="160" cy="173" rx="6" ry="1.2" style="--d:.25s"/>
+            <ellipse class="ring" cx="160" cy="173" rx="6" ry="1.2" style="--d:.5s"/>
+          </g>
+          <path d="M92 232Q160 242 228 232L217 336Q160 346 103 336Z" fill="url(#slv)"/>
+          <path d="M96 246Q160 256 224 246M101 326Q160 336 219 326" fill="none" stroke="#C9A961" stroke-width="1.4"/>
+          <g transform="translate(160 266) rotate(35)"><ellipse rx="7" ry="11" fill="#C9A961"/><path d="M0-10Q-4 0 0 10" stroke="#1F3D2B" stroke-width="1.6" fill="none"/></g>
+          <text class="wm"><textPath href="#p1" startOffset="50%" text-anchor="middle">Essenza</textPath></text>
+          <text class="tg"><textPath href="#p2" startOffset="50%" text-anchor="middle">café artesanal</textPath></text>
+          <path d="M100 190L116 380L126 382L111 190Z" fill="#fff" opacity=".2"/>
+          <path d="M214 190L204 380L196 382L206 190Z" fill="#000" opacity=".1"/>
+          <g class="steam"><path d="M138 126Q128 112 138 98Q148 84 138 70"/><path d="M162 124Q152 110 162 96Q172 82 162 68"/><path d="M186 126Q176 112 186 98Q196 84 186 70"/></g>
+          <g class="lid" stroke="#C9A961" stroke-width="1" stroke-opacity=".55">
+            <path d="M76 166L79 185Q160 202 241 185L244 166Z" fill="url(#lidg)"/>
+            <ellipse cx="160" cy="166" rx="84" ry="14" fill="url(#lidg)"/>
+            <ellipse cx="160" cy="166" rx="70" ry="10.5" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+            <path d="M108 148L94 164Q160 182 226 164L212 148Z" fill="url(#lidg)" stroke="none"/>
+            <ellipse cx="160" cy="148" rx="52" ry="7" fill="#4a2f20"/>
+            <ellipse cx="192" cy="148" rx="13" ry="2.8" fill="#120a06" stroke="none"/>
+            <ellipse cx="126" cy="148.3" rx="3" ry="1.1" fill="#120a06" stroke="none"/>
+            <path d="M84 166Q90 180 100 187" stroke="#fff" stroke-opacity=".2" stroke-width="3" stroke-linecap="round" fill="none"/>
+          </g>
+        </g>
+        <path class="stream a" pathLength="100" d="M160 44V176"/>
+        <path class="stream b" pathLength="100" d="M158 44V176"/>
+        <circle class="dr" cx="150" cy="170" r="2.2" style="--dx:-22px;--d:0s"/>
+        <circle class="dr" cx="170" cy="170" r="2" style="--dx:24px;--d:.2s"/>
+        <circle class="dr" cx="160" cy="168" r="1.6" style="--dx:6px;--d:.4s"/>
+      </svg>
+    </button>
+  </header>
+</div>
+
+<section class="band" id="historia">
+  <div class="wrap about">
+    <div>
+      <h2>Do grão à xícara, sem pressa.</h2>
+      <p>A Essenza nasceu da vontade de servir café do jeito que ele merece: grãos escolhidos direto de pequenos produtores, torrados em lotes curtos e preparados na hora.</p>
+      <p class="muted">Aqui o café é o centro da conversa. O resto é conforto: luz baixa, pão quente e tempo para ficar.</p>
+    </div>
+    <div class="facts">
+      <div><b>Grãos de origem única</b><span class="muted">Cada lote tem fazenda, altitude e notas descritas no balcão.</span></div>
+      <div><b>Torra artesanal</b><span class="muted">Torrado toda semana, em pequenas quantidades.</span></div>
+      <div><b>Feito na hora</b><span class="muted">Sem café requentado e sem xarope pronto.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cardapio">
+  <div class="wrap">
+    <h2>Cardápio</h2>
+    <div class="tabs" role="tablist" aria-label="Categorias do cardápio">
+      <button role="tab" aria-selected="true" data-t="cafes">Cafés</button>
+      <button role="tab" aria-selected="false" data-t="frios">Bebidas geladas</button>
+      <button role="tab" aria-selected="false" data-t="doces">Doces e salgados</button>
+    </div>
+    <div class="items" id="cafes" role="tabpanel">
+      <div class="item"><h3>Espresso</h3><span class="price">R$ 8</span><p>Dose simples, corpo encorpado e final de chocolate.</p></div>
+      <div class="item"><h3>Espresso duplo</h3><span class="price">R$ 12</span><p>Para quem precisa de um pouco mais.</p></div>
+      <div class="item"><h3>Cappuccino Essenza</h3><span class="price">R$ 14</span><p>Leite vaporizado, espuma cremosa e cacau.</p></div>
+      <div class="item"><h3>Latte</h3><span class="price">R$ 15</span><p>Suave, com bastante leite e arte na espuma.</p></div>
+      <div class="item"><h3>Coado do dia</h3><span class="price">R$ 11</span><p>Grão de origem única, preparado em V60.</p></div>
+      <div class="item"><h3>Mocha</h3><span class="price">R$ 17</span><p>Espresso, chocolate meio amargo e leite.</p></div>
+    </div>
+    <div class="items" id="frios" role="tabpanel" hidden>
+      <div class="item"><h3>Cold brew</h3><span class="price">R$ 15</span><p>Extração a frio por 18 horas, servido com gelo.</p></div>
+      <div class="item"><h3>Espresso tônica</h3><span class="price">R$ 16</span><p>Refrescante, com casca de laranja.</p></div>
+      <div class="item"><h3>Iced latte</h3><span class="price">R$ 16</span><p>Espresso, leite gelado e calda de baunilha.</p></div>
+      <div class="item"><h3>Limonada com hortelã</h3><span class="price">R$ 12</span><p>Sem café, para quem prefere algo leve.</p></div>
+    </div>
+    <div class="items" id="doces" role="tabpanel" hidden>
+      <div class="item"><h3>Croissant de manteiga</h3><span class="price">R$ 13</span><p>Folhado, assado todas as manhãs.</p></div>
+      <div class="item"><h3>Pão na chapa</h3><span class="price">R$ 9</span><p>Pão artesanal com manteiga de leite.</p></div>
+      <div class="item"><h3>Bolo de cenoura</h3><span class="price">R$ 12</span><p>Com cobertura de chocolate.</p></div>
+      <div class="item"><h3>Torrada com ricota</h3><span class="price">R$ 18</span><p>Ricota fresca, mel e nozes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="visite">
+  <div class="wrap visit">
+    <div>
+      <h2>Venha tomar um café.</h2>
+      <p class="muted">Rua da Essenza, 123 · Centro<br>Reservas para grupos pelo WhatsApp (00) 00000-0000</p>
+      <p><a class="gold" href="#topo">@essenza.cafe</a></p>
+    </div>
+    <ul class="hours" aria-label="Horário de funcionamento">
+      <li><span>Segunda a sexta</span><span class="gold">7h às 19h</span></li>
+      <li><span>Sábado</span><span class="gold">8h às 20h</span></li>
+      <li><span>Domingo</span><span class="gold">9h às 17h</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="logo">Essenza</div>Café, calma e boa companhia.</footer>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+    ['cafes','frios','doces'].forEach(function(id){document.getElementById(id).hidden=(id!==b.dataset.t)});
+  });
+});
+var cb=document.querySelector('.cupbtn');
+cb.addEventListener('click',function(){cb.classList.remove('play');void cb.offsetWidth;cb.classList.add('play')});
+</script>
+</body>
+</html>
